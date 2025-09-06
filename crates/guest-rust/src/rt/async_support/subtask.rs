@@ -13,11 +13,11 @@ use crate::rt::async_support::{
     STATUS_STARTING,
 };
 use crate::rt::Cleanup;
-use std::alloc::Layout;
-use std::future::Future;
-use std::marker;
-use std::num::NonZeroU32;
-use std::ptr;
+use alloc::alloc::Layout;
+use core::future::Future;
+use core::marker;
+use core::num::NonZeroU32;
+use core::ptr;
 
 /// Raw operations used to invoke an imported asynchronous function.
 ///

@@ -1,9 +1,9 @@
 use crate::rt::async_support::StreamVtable;
 use crate::rt::Cleanup;
-use std::alloc::Layout;
-use std::mem::{self, MaybeUninit};
-use std::ptr;
-use std::vec::Vec;
+use alloc::alloc::Layout;
+use alloc::vec::Vec;
+use core::mem::{self, MaybeUninit};
+use core::ptr;
 
 /// A helper structure used with a stream to handle the canonical ABI
 /// representation of lists and track partial writes.
@@ -201,8 +201,8 @@ impl<T> Drop for AbiBuffer<T> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
-    use std::vec;
+    use core::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+    use alloc::vec;
 
     extern "C" fn cancel(_: u32) -> u32 {
         todo!()
@@ -269,7 +269,7 @@ mod tests {
         assert_eq!(a, ptr);
         assert_eq!(b, 4);
         unsafe {
-            assert_eq!(std::slice::from_raw_parts(a, b), [1, 2, 3, 4]);
+            assert_eq!(alloc::slice::from_raw_parts(a, b), [1, 2, 3, 4]);
         }
 
         buffer.advance(1);
@@ -277,7 +277,7 @@ mod tests {
         assert_eq!(a, ptr.wrapping_add(1));
         assert_eq!(b, 3);
         unsafe {
-            assert_eq!(std::slice::from_raw_parts(a, b), [2, 3, 4]);
+            assert_eq!(alloc::slice::from_raw_parts(a, b), [2, 3, 4]);
         }
 
         buffer.advance(2);
@@ -285,7 +285,7 @@ mod tests {
         assert_eq!(a, ptr.wrapping_add(3));
         assert_eq!(b, 1);
         unsafe {
-            assert_eq!(std::slice::from_raw_parts(a, b), [4]);
+            assert_eq!(alloc::slice::from_raw_parts(a, b), [4]);
         }
 
         let ret = buffer.into_vec();
@@ -348,7 +348,7 @@ mod tests {
         assert_ne!(a, ptr);
         assert_eq!(b, 4);
         unsafe {
-            assert_eq!(std::slice::from_raw_parts(a, b), [2, 3, 4, 5]);
+            assert_eq!(alloc::slice::from_raw_parts(a, b), [2, 3, 4, 5]);
         }
 
         buffer.advance(1);
@@ -357,7 +357,7 @@ mod tests {
         assert_eq!(a, base.wrapping_add(1));
         assert_eq!(b, 3);
         unsafe {
-            assert_eq!(std::slice::from_raw_parts(a, b), [3, 4, 5]);
+            assert_eq!(alloc::slice::from_raw_parts(a, b), [3, 4, 5]);
         }
 
         buffer.advance(2);
@@ -366,7 +366,7 @@ mod tests {
         assert_eq!(a, base.wrapping_add(3));
         assert_eq!(b, 1);
         unsafe {
-            assert_eq!(std::slice::from_raw_parts(a, b), [5]);
+            assert_eq!(alloc::slice::from_raw_parts(a, b), [5]);
         }
 
         let ret = buffer.into_vec();

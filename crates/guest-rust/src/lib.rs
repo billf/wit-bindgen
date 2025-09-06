@@ -12,8 +12,6 @@
 
 #[cfg(not(feature = "rustc-dep-of-std"))]
 extern crate alloc;
-#[cfg(feature = "std")]
-extern crate std;
 
 /// Generate bindings for an input WIT document.
 ///

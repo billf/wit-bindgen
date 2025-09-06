@@ -5,8 +5,8 @@ use crate::rt::async_support::waitable::{WaitableOp, WaitableOperation};
 use crate::rt::async_support::{AbiBuffer, ReturnCode, DROPPED};
 use {
     crate::rt::Cleanup,
-    std::{
-        alloc::Layout,
+    alloc::{alloc::Layout, vec::Vec},
+    core::{
         fmt,
         future::Future,
         marker,
@@ -14,7 +14,6 @@ use {
         ptr,
         sync::atomic::{AtomicU32, Ordering::Relaxed},
         task::{Context, Poll},
-        vec::Vec,
     },
 };
 
@@ -191,7 +190,7 @@ impl<T> StreamWriter<T> {
         // TODO: can probably be a bit more efficient about this and avoid
         // moving `value` onto the heap in some situations, but that's left as
         // an optimization for later.
-        self.write_all(std::vec![value]).await.pop()
+        self.write_all(alloc::vec![value]).await.pop()
     }
 }
 

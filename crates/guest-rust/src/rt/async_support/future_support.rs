@@ -115,8 +115,8 @@ use {
     crate::rt::async_support::waitable::{WaitableOp, WaitableOperation},
     crate::rt::async_support::ReturnCode,
     crate::rt::Cleanup,
-    std::{
-        alloc::Layout,
+    alloc::alloc::Layout,
+    core::{
         fmt,
         future::{Future, IntoFuture},
         marker,
@@ -509,7 +509,7 @@ impl<T> fmt::Display for FutureWriteError<T> {
     }
 }
 
-impl<T> std::error::Error for FutureWriteError<T> {}
+impl<T> core::error::Error for FutureWriteError<T> {}
 
 /// Result of [`FutureWrite::cancel`].
 #[derive(Debug)]

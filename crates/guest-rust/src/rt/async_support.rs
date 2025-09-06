@@ -4,18 +4,18 @@
 // references can be a hazard due to recursive access.
 #![allow(static_mut_refs)]
 
-extern crate std;
+use alloc::boxed::Box;
+use alloc::collections::BTreeMap;
+use alloc::sync::Arc;
+use alloc::task::Wake;
+use alloc::vec::Vec;
+use core::ffi::c_void;
+use core::future::Future;
+use core::mem;
+use core::pin::Pin;
+use core::ptr;
 use core::sync::atomic::{AtomicBool, Ordering};
-use std::boxed::Box;
-use std::collections::BTreeMap;
-use std::ffi::c_void;
-use std::future::Future;
-use std::mem;
-use std::pin::Pin;
-use std::ptr;
-use std::sync::Arc;
-use std::task::{Context, Poll, Wake, Waker};
-use std::vec::Vec;
+use core::task::{Context, Poll, Waker};
 
 use futures::channel::oneshot;
 use futures::future::FutureExt;
@@ -27,6 +27,7 @@ macro_rules! rtdebug {
         // crate like `log` or such to reduce runtime deps. Intended to be used
         // during development for now.
         if false {
+            extern crate std;
             std::eprintln!($($f)*);
         }
     }
